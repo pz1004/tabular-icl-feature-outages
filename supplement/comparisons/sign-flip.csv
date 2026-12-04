@@ -1,0 +1,7 @@
+model,scope,metric,nonzero,families,two_sided,holm_p
+fast,parent,mask_both_minus_projection.log_loss,0,8,1,1
+fast,parent,mean_minus_projection.log_loss,8,8,0.0078125,0.015625
+fast,primary,donor_minus_projection.log_loss,8,8,0.0234375,
+tabicl,parent,mask_both_minus_projection.log_loss,0,8,1,1
+tabicl,parent,mean_minus_projection.log_loss,8,8,0.0078125,0.015625
+tabicl,primary,donor_minus_projection.log_loss,8,8,0.2109375,

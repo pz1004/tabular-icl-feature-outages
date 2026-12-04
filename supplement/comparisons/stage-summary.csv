@@ -1,0 +1,7 @@
+model,stage,telemetry_status,registered_cases,action_observations,device_samples,device_load_median_pct,device_load_min_pct,device_load_max_pct,device_span_seconds,observed_device_memory_peak_mib,process_snapshots,at_least_two_compute_snapshots,at_least_two_compute_fraction,at_least_two_including_mixed_fraction,snapshots_with_two_positive_compute_sm,max_peak_reserved_bytes,max_peak_allocated_bytes,max_peak_rss_kib,max_child_peak_rss_kib,effective_member_counts
+tabicl,development,complete,204,384,976,96.0,20.0,98.0,4878.071,1299.0,970,903,0.9309278350515464,1.0,792,473956352,357871104,1684284,0,"{""8"":384}"
+tabicl,evaluation,complete,822,3126,4715,97.0,23.0,99.0,23584.461,1401.0,4688,4416,0.9419795221843004,1.0,3939,583008256,471640576,1740880,0,"{""8"":3126}"
+tabicl,timing,complete,576,3456,22764,96.0,16.0,99.0,113887.612,1369.0,22631,22439,0.9915160620387964,1.0,19870,547356672,427074048,1707628,0,"{""8"":14976}"
+fast,development,complete,204,384,256,39.5,30.0,96.0,1275.923,1930.0,255,124,0.48627450980392156,1.0,93,1151336448,639140352,2247356,0,"{""1"":384}"
+fast,evaluation,complete,822,3126,1156,44.0,29.0,96.0,5778.86,1993.0,1149,582,0.5065274151436031,1.0,399,1195376640,973437952,2416752,195552,"{""1"":3126}"
+fast,timing,complete,576,3456,3058,81.0,27.0,94.0,15296.321,1757.0,3039,2591,0.8525830865416255,1.0,2034,947912704,867609088,2452912,204400,"{""1"":14976}"

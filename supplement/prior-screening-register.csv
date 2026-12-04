@@ -1,0 +1,9 @@
+uci_id,family,status,groups,checked_roles,failed_roles,min_role_rows,min_class_in_a_role,basis
+267,Banknote Authentication,eligible,1348,12,,202,91,predictor-duplicate groups
+372,HTRU2,eligible,17898,12,,1024,94,predictor-duplicate groups
+471,Electrical Grid Stability,eligible,10000,12,,1024,371,consumer-permutation groups
+357,Occupancy Detection,excluded,17,12,4201/training 4207/training 4211/training,369,16,official chronology and whole-day buffers
+254,QSAR biodegradation,excluded,209,12,4201/development 4201/calibration 4207/development 4207/calibration 4211/development 4211/calibration,118,37,fixed scaffold allocation
+421,APS Failure,excluded,76000,12,4201/training 4201/development 4201/calibration 4207/training 4207/development 4207/calibration 4211/training 4211/development 4211/calibration,1024,17,proportional cap on official partitions
+229,Skin Segmentation,excluded,,0,,,,UCI pixel release lacks an image or subject key
+22,Chess KR–KP,eligible,3196,12,,479,229,36 categorical fields and a distinct won/nowin field verified

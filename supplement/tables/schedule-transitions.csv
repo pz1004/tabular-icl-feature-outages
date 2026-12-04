@@ -1,0 +1,81 @@
+model,family,weight,slots,kv,grouped,five,alternating,order_stable_endpoints,stable_speed_reversal,stable_choice_change
+fast,banknote,fresh,1,False,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+fast,banknote,fresh,2,False,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+fast,banknote,shared,1,False,timing order indeterminate,timing order indeterminate,"native faster, projection lower loss",False,False,False
+fast,banknote,shared,2,False,timing order indeterminate,timing order indeterminate,timing order indeterminate,False,False,False
+fast,bts,fresh,1,False,native dominates,native dominates,native dominates,True,False,False
+fast,bts,fresh,2,False,native dominates,native dominates,native dominates,True,False,False
+fast,bts,shared,1,False,"projection faster, native lower loss",timing order indeterminate,native dominates,True,True,True
+fast,bts,shared,2,False,"projection faster, native lower loss","projection faster, native lower loss","projection faster, native lower loss",True,False,False
+fast,chess,fresh,1,False,projection dominates,"native faster, projection lower loss","native faster, projection lower loss",True,True,True
+fast,chess,fresh,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+fast,chess,shared,1,False,projection dominates,projection dominates,"native faster, projection lower loss",True,True,True
+fast,chess,shared,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+fast,grid,fresh,1,False,native dominates,native dominates,native dominates,True,False,False
+fast,grid,fresh,2,False,native dominates,native dominates,native dominates,True,False,False
+fast,grid,shared,1,False,timing order indeterminate,timing order indeterminate,timing order indeterminate,False,False,False
+fast,grid,shared,2,False,"projection faster, native lower loss","projection faster, native lower loss",timing order indeterminate,False,False,False
+fast,higgs,fresh,1,False,timing order indeterminate,"native faster, projection lower loss","native faster, projection lower loss",False,False,False
+fast,higgs,fresh,2,False,"native faster, projection lower loss",timing order indeterminate,timing order indeterminate,False,False,False
+fast,higgs,shared,1,False,projection dominates,projection dominates,timing order indeterminate,False,False,False
+fast,higgs,shared,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+fast,htru,fresh,1,False,native dominates,native dominates,native dominates,True,False,False
+fast,htru,fresh,2,False,native dominates,native dominates,native dominates,True,False,False
+fast,htru,shared,1,False,"projection faster, native lower loss",timing order indeterminate,timing order indeterminate,False,False,False
+fast,htru,shared,2,False,"projection faster, native lower loss","projection faster, native lower loss",timing order indeterminate,False,False,False
+fast,nhanes,fresh,1,False,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+fast,nhanes,fresh,2,False,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+fast,nhanes,shared,1,False,timing order indeterminate,timing order indeterminate,"native faster, projection lower loss",False,False,False
+fast,nhanes,shared,2,False,projection dominates,timing order indeterminate,projection dominates,True,False,False
+fast,nhis,fresh,1,False,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+fast,nhis,fresh,2,False,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+fast,nhis,shared,1,False,timing order indeterminate,timing order indeterminate,"native faster, projection lower loss",False,False,False
+fast,nhis,shared,2,False,timing order indeterminate,projection dominates,projection dominates,False,False,False
+tabicl,banknote,fresh,1,False,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,banknote,fresh,2,False,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,banknote,shared,1,False,projection dominates,projection dominates,"native faster, projection lower loss",True,True,True
+tabicl,banknote,shared,1,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,banknote,shared,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+tabicl,banknote,shared,2,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,bts,fresh,1,False,timing order indeterminate,timing order indeterminate,native dominates,False,False,False
+tabicl,bts,fresh,2,False,timing order indeterminate,"projection faster, native lower loss","projection faster, native lower loss",False,False,False
+tabicl,bts,shared,1,False,"projection faster, native lower loss","projection faster, native lower loss",timing order indeterminate,False,False,False
+tabicl,bts,shared,1,True,native dominates,native dominates,native dominates,True,False,False
+tabicl,bts,shared,2,False,"projection faster, native lower loss","projection faster, native lower loss","projection faster, native lower loss",True,False,False
+tabicl,bts,shared,2,True,native dominates,native dominates,native dominates,True,False,False
+tabicl,chess,fresh,1,False,projection dominates,timing order indeterminate,"native faster, projection lower loss",True,True,True
+tabicl,chess,fresh,2,False,projection dominates,projection dominates,timing order indeterminate,False,False,False
+tabicl,chess,shared,1,False,projection dominates,projection dominates,timing order indeterminate,False,False,False
+tabicl,chess,shared,1,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,chess,shared,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+tabicl,chess,shared,2,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,grid,fresh,1,False,timing order indeterminate,"native faster, projection lower loss","native faster, projection lower loss",False,False,False
+tabicl,grid,fresh,2,False,timing order indeterminate,projection dominates,projection dominates,False,False,False
+tabicl,grid,shared,1,False,projection dominates,timing order indeterminate,timing order indeterminate,False,False,False
+tabicl,grid,shared,1,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,grid,shared,2,False,projection dominates,timing order indeterminate,timing order indeterminate,False,False,False
+tabicl,grid,shared,2,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,higgs,fresh,1,False,projection dominates,projection dominates,"native faster, projection lower loss",True,True,True
+tabicl,higgs,fresh,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+tabicl,higgs,shared,1,False,projection dominates,timing order indeterminate,timing order indeterminate,False,False,False
+tabicl,higgs,shared,1,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,higgs,shared,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+tabicl,higgs,shared,2,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,htru,fresh,1,False,timing order indeterminate,"native faster, projection lower loss","native faster, projection lower loss",False,False,False
+tabicl,htru,fresh,2,False,timing order indeterminate,timing order indeterminate,timing order indeterminate,False,False,False
+tabicl,htru,shared,1,False,projection dominates,projection dominates,timing order indeterminate,False,False,False
+tabicl,htru,shared,1,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,htru,shared,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+tabicl,htru,shared,2,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,nhanes,fresh,1,False,timing order indeterminate,"native faster, projection lower loss","native faster, projection lower loss",False,False,False
+tabicl,nhanes,fresh,2,False,timing order indeterminate,timing order indeterminate,timing order indeterminate,False,False,False
+tabicl,nhanes,shared,1,False,projection dominates,projection dominates,timing order indeterminate,False,False,False
+tabicl,nhanes,shared,1,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,nhanes,shared,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+tabicl,nhanes,shared,2,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,nhis,fresh,1,False,timing order indeterminate,"native faster, projection lower loss","native faster, projection lower loss",False,False,False
+tabicl,nhis,fresh,2,False,timing order indeterminate,timing order indeterminate,timing order indeterminate,False,False,False
+tabicl,nhis,shared,1,False,projection dominates,projection dominates,projection dominates,True,False,False
+tabicl,nhis,shared,1,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False
+tabicl,nhis,shared,2,False,projection dominates,projection dominates,projection dominates,True,False,False
+tabicl,nhis,shared,2,True,"native faster, projection lower loss","native faster, projection lower loss","native faster, projection lower loss",True,False,False

@@ -1,0 +1,17 @@
+model,family,registered_speed_reversal,fresh_one_slot,shared_one_slot,kv_one_slot,shared_two_slots,same_joint_transition_across_one_slot_controls,grouped,alternating,stable_reversal_across_one_slot_controls
+tabicl,banknote,False,False,True,False,False,False,,,False
+tabicl,htru,False,False,False,False,False,False,,,False
+tabicl,grid,True,False,False,False,False,False,,,False
+tabicl,chess,True,True,False,False,False,False,,,False
+tabicl,bts,True,False,False,False,False,False,,,False
+tabicl,nhanes,False,False,False,False,False,False,,,False
+tabicl,nhis,False,False,False,False,False,False,,,False
+tabicl,higgs,True,True,False,False,False,False,,,False
+fast,banknote,False,False,False,,False,False,,,False
+fast,htru,False,False,False,,False,False,,,False
+fast,grid,False,False,False,,False,False,,,False
+fast,chess,True,True,True,,False,True,projection dominates,"native faster, projection lower loss",True
+fast,bts,False,False,True,,False,False,,,False
+fast,nhanes,False,False,False,,False,False,,,False
+fast,nhis,False,False,False,,False,False,,,False
+fast,higgs,False,False,False,,False,False,,,False

@@ -1,10 +1,22 @@
 # Datasets, predictors and grouping
 
-Eight binary prediction tasks met the eligibility rules. Each training, development, calibration and evaluation subset had to contain 128–1,024 records and at least 20 examples of each class. The cohort file gives the record and class counts for each of the nine candidates across three splits and four roles. To reproduce Table 2, take the smallest subset size and the smallest count for either class within each dataset. The screening register covers the earlier data-availability screen. [Cohort eligibility](cohort-eligibility.csv) · [Preliminary screening register](prior-screening-register.csv)
+Eight binary prediction tasks met the eligibility rules. Each training, development, calibration and evaluation subset had to contain 128–1,024 records and at least 20 examples of each class. The cohort file gives the record and class counts for each of the nine candidates across three splits and four roles. For the eligibility table in Supporting Information Section S1, take the minimum of `records` and the minimum across `class_0` and `class_1` over the 12 rows per dataset. The two minima may come from different subsets. The screening register covers the earlier data-availability screen. [Cohort eligibility](cohort-eligibility.csv) · [Preliminary screening register](prior-screening-register.csv)
 
 The release inventory gives the original download URL, file size and SHA-256 checksum for each source, including the 12 monthly flight archives. [Source files and checksums](dataset-release-files.csv)
 
-The study used split seeds 4201, 4207 and 4211. Within each split, the four roles were training, development, calibration and evaluation. Outages removed the designated raw measurements before encoding. Mask indices in the accompanying tables start at zero and follow the predictor order below.
+The study used split seeds 4201, 4207 and 4211. The four roles were disjoint within a split. Records could recur across splits. The main timing experiments used split 4201. The E3 test excluded the 60 records used to measure each task’s E2 profile.
+
+## Reading the mask losses
+
+The [mask-level file](evidence/registered-mask-loss.csv) lists raw fields removed before encoding. The `mask` column uses zero-based indices in the predictor order below. Each field counts as one outage unit except for the four Electrical Grid powers, which form one unit. An outage removes 25% or 50% of the units, rounded up.
+
+For each classifier, dataset, split and size, assign half the weight to the `correlated` row and one sixth to each of the three `random` rows. Keep both contributions when two rows identify the same fields. For example, Banknote mask `1` on split 4201 at 25% appears in both strata. Each classifier has 192 weighted rows covering 185 distinct split–mask pairs. Average equally over sizes and splits to obtain the [task means](tables/cohort-family.csv).
+
+For the uncalibrated comparison in Section 5.4, average the `native` and `projection` columns across the eight tasks separately for each model. For `tabicl` (TabICLv2), these means are 0.7238 and 0.3891 nats per request. The other model code is `fast` (TabPFN-3.5-Fast).
+
+Section S1.1 describes temperature fitting on separate calibration records for each route and mask. The retrospective E3 screen uses calibrated losses on timed prefixes of the alternating stream. See `profile-analysis/loss-input.csv` in the [numerical supplement](../README.md#what-requires-the-r13a-numerical-supplement) for those aggregate inputs.
+
+## Targets and predictor order
 
 | Dataset | Prediction target | Predictors in study order | Partition and resampling groups |
 |---|---|---|---|

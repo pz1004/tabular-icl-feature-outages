@@ -1,12 +1,14 @@
-# Donor computation and shared-device measurements
+# Donor controls and shared-GPU measurements
 
-Counts below describe the prespecified mask and serving experiments unless a row specifies randomized donor ties. A split–mask comparison uses the same evaluation records under both actions.
+The [main serving comparison](../README.md) asks when to keep the full context and when to build a reduced one. As an additional control, donor reconstruction fills the missing block from eight similar training records and averages the eight predictions. The E3 fixed-route comparison uses native handling and inline projection only.
+
+The table covers donor matching and the shared RTX 2080 Ti measurements. A split–mask comparison uses the same evaluation records under both actions. For the dedicated E2 and E3 device checks, see Supporting Information Section S5 and the separate numerical supplement.
 
 | Measurement | TabICLv2 | TabPFN-3.5-Fast |
 |---|---:|---:|
 | Evaluation masks requesting nearest donors | 422 | 422 |
 | Masks with fewer than eight eligible donors | 0 | 0 |
-| Primary split–mask comparisons with identical donor and projected probabilities | 0 of 185 | 0 of 185 |
+| Distinct split–mask comparisons with identical donor and projected probabilities | 0 of 185 | 0 of 185 |
 | Randomized split–mask–seed combinations reusing identical inputs | 811 | 811 |
 | Randomized split–mask–seed combinations requiring inference | 669 | 669 |
 | Exactly equal probabilities under grouped and alternating schedules, across six actions | 7,724 of 11,520 | 11,520 of 11,520 |
@@ -15,11 +17,20 @@ Counts below describe the prespecified mask and serving experiments unless a row
 | Process snapshots with two or more compute processes | 22,439 of 22,631 | 2,591 of 3,039 |
 | Peak GPU memory reserved in the timing stage (GiB) | 0.51 | 0.88 |
 
-On 89 of 185 primary split–mask comparisons, donors tied at the eighth position could supply different missing blocks for at least one query. Identical-input reuse refers to all eight completed input matrices for that seed. [Cutoff audit](evidence/cutoff-audit.csv) · [Per-seed mask losses](evidence/tie-mask-loss.csv)
+On 89 of 185 distinct split–mask comparisons, donors tied at the eighth position could supply different missing blocks for at least one query. Identical-input reuse refers to all eight completed input matrices for that seed. [Cutoff audit](evidence/cutoff-audit.csv) · [Per-seed mask losses](evidence/tie-mask-loss.csv)
 
 For each classifier and cache setting, the paired timing measurements show how changing the request order affected elapsed time, memory use and the number of context builds. The schedule comparisons also identify the datasets on which the faster action depended on measurement order. [Timings by configuration](tables/operator-choices.csv) · [Changes between schedules](tables/schedule-transitions.csv)
 
 The device summaries give the utilization and process counts for each stage of the experiments. The probability comparisons pair the same queries in grouped and alternating schedules. [Device summaries](comparisons/stage-summary.csv) · [Paired probabilities by schedule](comparisons/schedule-probability-agreement.csv)
+
+## Reading the additional comparisons
+
+- **Loss contrasts.** A positive `donor_minus_projection` in the [task means](tables/cohort-family.csv) favors projection. The replay checks 16 contrasts against the [supplied interval estimates](evidence/registered-sensitivity.csv). Computing fresh paired intervals would require the underlying grouped losses. The 0.005, 0.01 and 0.02-nat bands here concern donors versus projection. The R13a loss screen compares calibrated native and projected predictions.
+- **Ties.** In the [per-seed table](tables/tie-family-seed.csv), subtract `randomized_donor` from `uniform` and average the eight tasks within each classifier and seed. A positive value favors matching on observed fields. The `donor` column uses the same nearest-donor rule with ties resolved by source identifier.
+- **Threshold counts.** In the interval file, `masks_above` and `masks_below` count split–mask pairs beyond the positive and negative thresholds. Banknote has seven distinct masks and 21 pairs across three splits. The [fixed-tie](tables/registered-threshold-counts.csv) and [randomized-tie](tables/tie-threshold-counts.csv) tables count dataset means in two cohorts of four. For Fast, donors improved loss by more than 0.02 nats on two of 185 pairs under each randomized seed. No dataset mean met that condition.
+- **Development choices.** The [selection file](comparisons/development-action-selection.csv) gives development losses for projection and donors and the evaluation loss of the selected action. Selection uses the classifier, dataset, split, outage size and mask-selection procedure.
+- **First responses.** The [group totals](evidence/singleton-group-sums.csv) cover 64 records per split and support 5,000 paired bootstrap draws for the [192-record estimates](tables/expanded-first-response.csv). Group codes are local ordinals. For singleton groups the values average one record over masks. The [six arrivals in the timing windows](evidence/registered-onset.csv) form a separate sample.
+- **Onset plot.** To recover the ten-request donor–projection contrast from [the plot inputs](comparisons/family-contrasts.csv), select `kind=onset`, `cache=resident`, `volume=10`, `action=donor` and `alternative=projection`. Average `delta_seconds` across datasets separately for each classifier.
 
 ## Recoverability of a missing block
 

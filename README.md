@@ -1,23 +1,37 @@
-# Prediction during a feature outage
+# Choosing When to Build a Reduced Context for Tabular Inference During Feature Outages
 
-Supplementary data and analysis for *Prediction During a Feature Outage: Rebuild the Context or Reconstruct the Query?* The study compared three ways to make predictions when a known block of measurements disappears. Native handling marks the missing fields in each query. Projection removes the fields from the query and the labeled context. Donor reconstruction fills the block from similar training records and averages predictions across eight donors. We measured predictive loss and serving time for TabICLv2 and TabPFN-3.5-Fast across eight binary classification datasets.
+**Sooyoung Jang and Changbeom Choi**
 
-## Explore the results
+This is the official repository for the study. The R13a manuscript cites [snapshot e9feec0](https://github.com/pz1004/tabular-icl-feature-outages/tree/e9feec05ea76d0e5b1880572aeafd85878289397) for the dataset definitions, mask losses, short shared-GPU timings and analysis code. The manuscript’s separate numerical supplement contains the dedicated-GPU measurements and the replay of the main forecasts.
 
-| Question | Where to look |
+## When does a build pay off?
+
+When a block of measurements disappears, a service can drop those fields from both the labeled context and the query. This projection costs time to build but can save work on later requests. We study when those savings cover the build cost, how many contexts to retain and how a limit on predictive loss changes the choice.
+
+| Policy | How the service answers a request |
 |---|---|
-| Which outcomes, predictors and groups define each task, and which candidates qualified? | [Dataset guide](supplement/datasets.md) · [Eligibility and class counts for the nine candidates](supplement/cohort-eligibility.csv) · [Source files and checksums](supplement/dataset-release-files.csv) |
-| How much did projection and donor reconstruction differ? | [Loss by dataset](supplement/tables/cohort-family.csv) · [Paired intervals](supplement/tables/registered-threshold-intervals.csv) · [Sensitivity to donor ties](supplement/tables/tie-range.csv) |
-| How did the comparison change between a first request and a batch? | [First-request and batch comparisons](supplement/tables/serving-mode-comparison.csv) · [192-record first-request estimates](supplement/tables/expanded-first-response.csv) |
-| When did alternating outages change which method was faster? | [Supplementary Tables S1 and S2](supplement/serving-decisions.md) · [Time and loss by configuration](supplement/tables/operator-choices.csv) |
-| What happened when development loss determined the choice between projection and donors? | [Development losses, selected actions and evaluation losses](supplement/comparisons/development-action-selection.csv) |
-| Which models, hardware and controls were used? | [Model settings and checkpoint sources](supplement/model-settings.json) · [Donor and device measurements](supplement/donor-and-device-measurements.md) · [Development and control comparisons](supplement/comparisons/) |
+| Native (N) | Keep the full context and mark unavailable query fields as missing. |
+| Inline projection (I) | Use a cached reduced context or build it before answering. |
+| Background projection (G) | On a miss, queue the build and use native service for that mask until the context is ready. |
 
-In the primary loss comparison, a positive donor-minus-projection value favors projection. In the serving comparisons, a negative projected-minus-native time means projection served the same requests faster. Log loss is measured in nats and elapsed time in seconds. Timing measurements were taken on a shared RTX 2080 Ti. The two classifiers appear in the CSVs as `tabicl` and `fast`.
+For each of eight tasks, we timed six pairs of 20-request runs to forecast when cumulative inline time would first fall to or below native time. We froze the forecasts before testing TabICLv2 on held-out queries with two alternating masks, 50% feature outages and two cached slots.
 
-## Reproduce the analysis
+- **Break-even request.** The median absolute relative error in the predicted request count was 4.52% across the seven tasks that crossed. Banknote had yet to cross at 5,730 requests.
+- **Route choice.** At 300, 600, 1,200 and 3,000 requests, the forecast picked the faster fixed route in 31 of 32 task–length comparisons. Mean excess time was 0.006 ms per request before profiling costs. The four lengths use overlapping prefixes of the same streams.
+- **Unknown outage length.** In a retrospective replay over 20–3,000 requests, delaying construction until a timing threshold was reached limited the peak task-averaged excess to 1.74 ms per request. The corresponding peaks were 46.8 for always building and 2.55 for native service.
+- **Cost of profiling.** One cycle contains one outage at each length for each task. Without a loss constraint, savings covered the cost of all eight profiles in the first cycle against native service and the 23rd against always building inline. With a 0.01-nat limit on mean calibrated loss above projection, payback against always building took 100 cycles when profiling all tasks and 51 when profiling only the four that qualified for native service. This retrospective calculation assumes stable timings and available loss estimates.
 
-From the repository root, use Python 3.11 on Linux and install the analysis dependencies in a virtual environment. The script runs on a CPU using the released measurements.
+## What you can reproduce here
+
+| Question | Repository files |
+|---|---|
+| How were the eight tasks, groups and outage masks defined? | [Dataset guide](supplement/datasets.md) · [Nine candidates](supplement/cohort-eligibility.csv) · [Source files and checksums](supplement/dataset-release-files.csv) |
+| How did native and projected predictions differ before calibration? | [Loss by split and mask](supplement/evidence/registered-mask-loss.csv) · [Weighted means by task](supplement/tables/cohort-family.csv) |
+| How did mask order, weight reuse and cache capacity affect the short E1 runs? | [Serving guide](supplement/serving-decisions.md) · [Configuration summaries](supplement/tables/operator-choices.csv) · [Trace totals](supplement/evidence/streams.csv) · [Cumulative times](supplement/evidence/stream-returns.csv) |
+| How did first responses compare with batches? | [First-response group totals](supplement/evidence/singleton-group-sums.csv) · [192-record estimates](supplement/tables/expanded-first-response.csv) · [Batch comparison](supplement/tables/serving-mode-comparison.csv) |
+| What model settings and additional controls were used? | [Model settings](supplement/model-settings.json) · [Donor reconstruction, tie sensitivity and device measurements](supplement/donor-and-device-measurements.md) · [Development comparisons](supplement/comparisons/) |
+
+From the repository root on Linux, run the CPU replay with Python 3.11.
 
 ```sh
 python3.11 -m venv .venv-replay
@@ -26,17 +40,34 @@ python -m pip install -r requirements.txt
 python -B analysis/reproduce.py
 ```
 
-The script verifies the SHA-256 inventory, writes and checks 18 CSV tables, regenerates Tables S1 and S2, and draws the outage-onset figure. It recomputes all 16 primary loss contrasts and the counts at each of three thresholds. The primary interval classifications use the published bootstrap endpoints. The 192-record first-request intervals are resampled from group totals. To keep the CSVs, Markdown tables and figure, provide a new output directory.
+The script verifies [SHA256.json](SHA256.json), rebuilds and checks 18 CSV files and two E1 schedule tables, checks 16 donor–projection loss contrasts and draws an outage-onset plot. The plot and schedule tables are additional repository analyses. To keep the outputs, choose a directory that does not yet exist.
 
 ```sh
 python -B analysis/reproduce.py --output-dir ../feature-outage-results
 ```
 
-## What the released measurements support
+## What requires the R13a numerical supplement
 
-- **Primary loss comparison.** The point estimates can be recomputed from the mean losses for each outage mask. The released sensitivity data supply the paired bootstrap endpoints. Drawing new intervals for this comparison requires the underlying grouped losses. [Mask-level losses](supplement/evidence/registered-mask-loss.csv) · [Interval data](supplement/evidence/registered-sensitivity.csv)
-- **Donor matching.** In the per-seed comparison, subtract `randomized_donor` from `uniform` and average the eight datasets within each seed. Positive values mean that matching on the observed fields improved prediction. The `donor` column gives the same nearest-donor rule with ties resolved by source identifier. [Losses by dataset and tie seed](supplement/tables/tie-family-seed.csv)
-- **Selecting an action using development records.** The rule chose between projection and donors separately for each classifier, dataset, split, outage size and mask-selection method. Applying it requires knowing whether a mask came from the random or the correlation-based selection procedure. The released cells give development losses for both actions and the evaluation loss for the selected action. [Development and evaluation results](supplement/comparisons/development-action-selection.csv)
-- **Threshold counts.** For each classifier and dataset, `distinct_split_mask_pairs` counts each set of removed fields once per split. Banknote has seven distinct sets and 21 split–mask pairs across three splits. In the interval data, `masks_above` and `masks_below` count pairs whose donor-minus-projection loss exceeds the positive threshold or falls below the negative threshold. The tables of threshold counts group the eight datasets into two cohorts of four and count dataset means. With randomized donor ties, Fast favored donors by more than 0.02 nats on two of 185 split–mask pairs under every seed. Zero of eight dataset means favored donors by that margin under any seed. [Registered counts by cohort](supplement/tables/registered-threshold-counts.csv) · [Randomized counts by cohort and seed](supplement/tables/tie-threshold-counts.csv) · [Losses by split, mask and seed](supplement/evidence/tie-mask-loss.csv)
-- **First requests.** The 192-record experiment used 64 records per split. Group totals support 5,000 paired bootstrap draws. The group code is a dataset-local ordinal. For groups of size one, the loss and time are one record’s values averaged across the mask conditions. Source identifiers, original outcomes and ordered model predictions are held separately. The six first arrivals in the timing windows form a separate sample. [Group totals](supplement/evidence/singleton-group-sums.csv) · [Timing-window measurements](supplement/evidence/registered-onset.csv)
-- **Serving time.** Figure 1 uses released dataset-level contrasts for one and ten requests. To recover the direct timing comparison, select `kind=onset`, `cache=resident`, `volume=10`, `action=donor` and `alternative=projection` in the figure data, then average `delta_seconds` across datasets separately for each classifier. Table 8 uses 16 dataset–classifier summaries from the one-slot experiment with fresh weights. Recalculating those summaries across measurement orders would require the original timing traces. The expanded experiment includes 5,760 action traces and elapsed time at each successive return, so its comparisons across request order, context capacity and weight reuse can be recomputed. [Figure data](supplement/comparisons/family-contrasts.csv) · [Table 8 summaries](supplement/evidence/registered-persistence.csv) · [Expanded stream totals](supplement/evidence/streams.csv) · [Cumulative times](supplement/evidence/stream-returns.csv)
+All physical timing experiments used the same RTX 2080 Ti. **E1** shared the GPU with the desktop. **E2** measured costs again with the desktop stopped and fixed the forecasts. **E3** tested them in five consecutive passes on one day with the desktop stopped.
+
+The paths below are relative to the root of the extracted `numerical-supplement.zip` supplied with the manuscript. Use the same Python environment and run these commands from that directory.
+
+```sh
+sha256sum -c SHA256SUMS
+python -B serving-study/verify.py
+python -B profile-analysis/replay_profiles.py
+python -B profile-analysis/payback.py
+python -B profile-analysis/eligibility.py
+python -B profile-analysis/sensitivity.py
+python -B profile-analysis/decision_checks.py
+```
+
+| R13a result | Files inside the numerical supplement |
+|---|---|
+| First crossing and fixed-route choices (Figure 2, Table 2) | `serving-study/transfer/score.csv` and `serving-study/transfer/decisions.csv`. Select `omit_session=0` for all five passes in the decisions file. |
+| Deferred builds when outage length is unknown, fixed-length payback and profile reuse (Figures 3–4, Section S2) | `profile-analysis/deferred.csv`, `profile-analysis/lengths.csv` and `profile-analysis/reuse.csv` |
+| Minimum capacity that beats native service and fastest tested capacity (Figure 5, Section S4) | `serving-study/evidence/paired-forecasts.csv` and `serving-study/evidence/four-times.csv` |
+| Measured Chess queue and simulated arrivals (Tables 4–5) | `serving-study/evidence/queue.csv` for the live experiment and `serving-study/queue-replay.csv` for the E2-based simulation |
+| Retrospective loss limits, screening and payback (Table 6, Figure 7, Section S8) | `profile-analysis/joint-routes.csv`, `profile-analysis/tolerances.csv` and `profile-analysis/pass-payback.csv` |
+
+Both replays use stored measurements and run without a GPU. The releases exclude individual outcomes, ordered prediction probabilities, donor identities, original grouped losses and model weights. The numerical supplement provides aggregate calibrated losses. Fitting the temperatures again requires the underlying records.
